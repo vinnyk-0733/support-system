@@ -1,4 +1,3 @@
-import jwt from "jsonwebtoken";
 import ApiError from "../utils/ApiError.js";
 import resolveUser from "../modules/auth/services/resolveUser.js";
 

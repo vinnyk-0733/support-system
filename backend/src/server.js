@@ -3,7 +3,9 @@ import express from "express"
 import { connectDB } from "./config/db.js";
 import ApiError from "./utils/ApiError.js";
 import authRoute from './modules/auth/routes/auth.route.js';
-import { Router } from "express";
+import tenantRoute from './modules/tenant/routes/tenant.route.js';
+import tenantTeamMemberRoutes from './modules/membership/routes/tenantTeamMember.routes.js';
+
 import mongoose from "mongoose";
 dotenv.config()
 
@@ -24,6 +26,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoute)
+app.use("/api/tenant",tenantRoute)
+app.use("/api/tenant/team-members", tenantTeamMemberRoutes)
 
 app.use((req, res, next) => {
     next(ApiError.notFound(`Route ${req.originalUrl} not found`));
